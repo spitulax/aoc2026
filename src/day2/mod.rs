@@ -1,11 +1,7 @@
 // https://adventofcode.com/2026/day/2
 
-// const INPUT_TEST: &str = include_str!("./input-test.input");
-// const INPUT_TEST_2: &str = include_str!("./input-test-2.input");
-const INPUT: &str = include_str!("./input.input");
-
-pub fn part1() {
-    for input in INPUT.split_terminator('\n') {
+pub fn part1(input: &str) {
+    for input in input.split_terminator('\n') {
         let mut idx = COL_IDX[b'r' as usize];
         let mut dist: isize = 0;
         for next in input.bytes() {
@@ -22,8 +18,8 @@ pub fn part1() {
     }
 }
 
-pub fn part2() {
-    for input in INPUT.split_terminator('\n') {
+pub fn part2(input: &str) {
+    for input in input.split_terminator('\n') {
         let mut count: [usize; 6] = [0; _];
         for col in input.bytes() {
             count[COL_IDX[col as usize] - 1] += 1;

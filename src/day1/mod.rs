@@ -2,23 +2,20 @@
 
 use std::collections::BTreeMap;
 
-// const INPUT_TEST: &str = include_str!("./input-test.input");
-const INPUT: &str = include_str!("./input.input");
-
-pub fn part1() {
-    let ids = get_ids_sorted();
+pub fn part1(input: &str) {
+    let ids = get_ids_sorted(input);
     let product = ids[..3].iter().fold(1, |acc, (id, _)| acc * id);
     println!("{product}");
 }
 
-pub fn part2() {
-    let ids = get_ids_sorted();
+pub fn part2(input: &str) {
+    let ids = get_ids_sorted(input);
     let product = ids[ids.len() - 3..].iter().fold(1, |acc, (id, _)| acc * id);
     println!("{product}");
 }
 
-fn get_ids_sorted() -> Vec<(isize, isize)> {
-    let input = INPUT.split_terminator('\n').map(|x| {
+fn get_ids_sorted(input: &str) -> Vec<(isize, isize)> {
+    let input = input.split_terminator('\n').map(|x| {
         x.parse::<isize>()
             .unwrap_or_else(|_| panic!("Cannot parse number `{x}`"))
     });

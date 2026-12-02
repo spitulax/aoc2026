@@ -1,24 +1,26 @@
-use std::process::ExitCode;
-
 use clap::Parser;
+use std::{fs, path::PathBuf, process::ExitCode};
 
 mod day1;
 mod day2;
 
 fn main() -> ExitCode {
     #[rustfmt::skip]
-    let puzzles: Vec<Vec<fn()>> = vec![
+    let puzzles: Vec<Vec<fn(&str)>> = vec![
         vec![day1::part1, day1::part2],
         vec![day2::part1, day2::part2],
     ];
 
     let args = Args::parse();
+    let input =
+        fs::read_to_string(&args.input).unwrap_or_else(|_| panic!("Cannot read {:#?}", args.input));
+
     match puzzles
         .get(args.day - 1)
         .and_then(|day| day.get(args.part - 1))
     {
         Some(puzzle) => {
-            puzzle();
+            puzzle(&input);
             ExitCode::SUCCESS
         }
         None => {
@@ -34,4 +36,6 @@ struct Args {
     day: usize,
     #[arg(short, long)]
     part: usize,
+    #[arg(short, long)]
+    input: PathBuf,
 }
