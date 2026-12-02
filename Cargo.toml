@@ -11,3 +11,4 @@ keywords = [ ]
 categories = [ ] # https://crates.io/category_slugs
 
 [dependencies]
+clap = { version = "4.6.10", features = ["derive"] }

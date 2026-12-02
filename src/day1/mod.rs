@@ -18,16 +18,17 @@ pub fn part2() {
 }
 
 fn get_ids_sorted() -> Vec<(isize, isize)> {
-    let input = INPUT_1
-        .split_terminator('\n')
-        .map(|x| x.parse::<isize>().expect("Cannot parse number"));
+    let input = INPUT_1.split_terminator('\n').map(|x| {
+        x.parse::<isize>()
+            .expect(&format!("Cannot parse number `{x}`"))
+    });
 
     let mut ids: BTreeMap<isize, isize> = BTreeMap::new();
     for id in input {
         ids.entry(id).and_modify(|x| *x += 1).or_insert(0);
     }
 
-    let mut ids_vec: Vec<(isize, isize)> = ids.into_iter().map(|(id, count)| (id, count)).collect();
+    let mut ids_vec: Vec<(isize, isize)> = ids.into_iter().collect();
     ids_vec.sort_unstable_by(|a, b| Ord::cmp(&b.1, &a.1));
 
     ids_vec
