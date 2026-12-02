@@ -3,15 +3,13 @@ use std::process::ExitCode;
 use clap::Parser;
 
 mod day1;
+mod day2;
 
 fn main() -> ExitCode {
+    #[rustfmt::skip]
     let puzzles: Vec<Vec<fn()>> = vec![
-        //
-        vec![
-            day1::part1,
-            //
-            day1::part2,
-        ],
+        vec![day1::part1, day1::part2],
+        vec![day2::part1, day2::part2],
     ];
 
     let args = Args::parse();

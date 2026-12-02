@@ -1,26 +1,26 @@
+// https://adventofcode.com/2026/day/1
+
 use std::collections::BTreeMap;
 
-// const INPUT_1_TEST: &'static str = include_str!("./input-test.txt");
-const INPUT_1: &'static str = include_str!("./input.txt");
+// const INPUT_TEST: &str = include_str!("./input-test.txt");
+const INPUT: &str = include_str!("./input.txt");
 
 pub fn part1() {
     let ids = get_ids_sorted();
-    let product = ids[..3].into_iter().fold(1, |acc, (id, _)| acc * id);
+    let product = ids[..3].iter().fold(1, |acc, (id, _)| acc * id);
     println!("{product}");
 }
 
 pub fn part2() {
     let ids = get_ids_sorted();
-    let product = ids[ids.len() - 3..]
-        .into_iter()
-        .fold(1, |acc, (id, _)| acc * id);
+    let product = ids[ids.len() - 3..].iter().fold(1, |acc, (id, _)| acc * id);
     println!("{product}");
 }
 
 fn get_ids_sorted() -> Vec<(isize, isize)> {
-    let input = INPUT_1.split_terminator('\n').map(|x| {
+    let input = INPUT.split_terminator('\n').map(|x| {
         x.parse::<isize>()
-            .expect(&format!("Cannot parse number `{x}`"))
+            .unwrap_or_else(|_| panic!("Cannot parse number `{x}`"))
     });
 
     let mut ids: BTreeMap<isize, isize> = BTreeMap::new();
