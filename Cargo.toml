@@ -1,0 +1,13 @@
+[package]
+name = "aoc2026"
+version = "0.0.0"
+authors = [ "spitulax" ]
+edition = "2021"
+description = "Advent of Code 2026"
+readme = "README.md"
+repository = "https://github.com/spitulax/aoc2026"
+license = "MIT"
+keywords = [ ]
+categories = [ ] # https://crates.io/category_slugs
+
+[dependencies]
