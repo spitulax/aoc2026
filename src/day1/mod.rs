@@ -2,8 +2,8 @@
 
 use std::collections::BTreeMap;
 
-// const INPUT_TEST: &str = include_str!("./input-test.txt");
-const INPUT: &str = include_str!("./input.txt");
+// const INPUT_TEST: &str = include_str!("./input-test.input");
+const INPUT: &str = include_str!("./input.input");
 
 pub fn part1() {
     let ids = get_ids_sorted();

@@ -1,8 +1,8 @@
 // https://adventofcode.com/2026/day/2
 
-// const INPUT_TEST: &str = include_str!("./input-test.txt");
-// const INPUT_TEST_2: &str = include_str!("./input-test-2.txt");
-const INPUT: &str = include_str!("./input.txt");
+// const INPUT_TEST: &str = include_str!("./input-test.input");
+// const INPUT_TEST_2: &str = include_str!("./input-test-2.input");
+const INPUT: &str = include_str!("./input.input");
 
 pub fn part1() {
     for input in INPUT.split_terminator('\n') {
