@@ -16,8 +16,8 @@ fn main() -> ExitCode {
         fs::read_to_string(&args.input).unwrap_or_else(|_| panic!("Cannot read {:#?}", args.input));
 
     match puzzles
-        .get(args.day - 1)
-        .and_then(|day| day.get(args.part - 1))
+        .get((args.day - 1) as usize)
+        .and_then(|day| day.get((args.part - 1) as usize))
     {
         Some(puzzle) => {
             puzzle(&input);
@@ -33,9 +33,9 @@ fn main() -> ExitCode {
 #[derive(Parser)]
 struct Args {
     #[arg(short, long)]
-    day: usize,
+    day: isize,
     #[arg(short, long)]
-    part: usize,
+    part: isize,
     #[arg(short, long)]
     input: PathBuf,
 }
